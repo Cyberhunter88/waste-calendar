@@ -42,7 +42,10 @@ async def upload(hass, hass_client, content: str | bytes) -> str:
     """Upload a file through the same HTTP endpoint as the frontend."""
     import aiohttp
 
-    assert await async_setup_component(hass, FILE_UPLOAD_DOMAIN, {})
+    # Depending on the plugin order, the test server rejects new routes once it is
+    # running, so register everything first. Home Assistant itself allows them.
+    for component in (FILE_UPLOAD_DOMAIN, "calendar", "repairs"):
+        assert await async_setup_component(hass, component, {})
     client = await hass_client()
     form = aiohttp.FormData()
     data = content.encode() if isinstance(content, str) else content
