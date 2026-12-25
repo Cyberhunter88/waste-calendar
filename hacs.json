@@ -1,5 +1,5 @@
 {
   "name": "Waste Calendar",
-  "render_readme": true,
+  "country": ["DE", "AT", "CH"],
   "homeassistant": "2024.6.0"
 }

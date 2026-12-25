@@ -195,6 +195,11 @@ Testplugin unterstuetzten Version aus. Mit der neuesten Home-Assistant-Version
 prueft sie Parser und Modulimporte. Sind nur `pytest` und
 `python-dateutil` installiert, laufen nur die Tests des ICS-Parsers.
 
+## Version 0.3.1
+
+- MIT-Lizenz und Angaben fuer den Marketplace ergaenzt.
+- Automatische Pruefung mit HACS und Hassfest.
+
 ## Version 0.3.0
 
 - **Wichtig beim Update:** Der interne Name der Integration ist jetzt
@@ -234,10 +239,10 @@ custom_components/
     translations/
     url.py
 hacs.json
+LICENSE
 README.md
 ```
 
 ## Lizenz
 
-Bitte vor der Veroeffentlichung eine passende Lizenzdatei ergaenzen, falls das
-Repository oeffentlich geteilt werden soll.
+[MIT](LICENSE)
