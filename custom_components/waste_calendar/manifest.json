@@ -1,6 +1,7 @@
 {
   "domain": "waste_calendar",
   "name": "Waste Calendar",
+  "categories": ["local_services"],
   "codeowners": ["@Cyberhunter88"],
   "config_flow": true,
   "dependencies": ["file_upload"],
