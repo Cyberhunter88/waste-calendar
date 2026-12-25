@@ -1,0 +1,92 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Abfallkalender",
+        "description": "Wie sollen die Abholtermine übernommen werden? Eine Datei ist am einfachsten, eine URL wird regelmäßig automatisch abgerufen.",
+        "menu_options": {
+          "file": "ICS-Datei importieren",
+          "url": "ICS-/iCal-URL verwenden"
+        }
+      },
+      "reconfigure": {
+        "title": "Abfallkalender ersetzen",
+        "description": "Wähle die neue Quelle für die Abholtermine. Sensoren und Automationen bleiben erhalten.",
+        "menu_options": {
+          "file": "ICS-Datei importieren",
+          "url": "ICS-/iCal-URL verwenden"
+        }
+      },
+      "file": {
+        "title": "ICS-Datei importieren",
+        "description": "Öffne den Online-Abfallkalender deiner Stadt oder deines Entsorgers, lade die Kalenderdatei herunter und wähle sie hier aus.",
+        "data": {
+          "ics_file": "ICS-Datei",
+          "name": "Name",
+          "enable_calendar": "Kalender mit Abfallterminen erstellen"
+        }
+      },
+      "url": {
+        "title": "ICS-/iCal-URL verwenden",
+        "description": "Füge den kopierten Kalenderlink aus dem Online-Abfallkalender deiner Stadt oder deines Entsorgers ein. Auch der Textinhalt einer .ics-Datei wird akzeptiert.",
+        "data": {
+          "ics_url": "ICS-/iCal-URL oder Dateiinhalt",
+          "name": "Name",
+          "scan_interval_hours": "Aktualisierung alle x Stunden",
+          "enable_calendar": "Kalender mit Abfallterminen erstellen"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Die ICS-/iCal-URL konnte nicht abgerufen werden.",
+      "invalid_calendar": "Das ist kein lesbarer ICS-/iCal-Kalender.",
+      "no_collections": "Der Kalender enthält keine erkannten Abfalltermine.",
+      "only_past_collections": "Der Kalender enthält nur vergangene Termine. Bitte lade die aktuelle Datei herunter.",
+      "file_too_large": "Die Datei ist größer als 1 MB.",
+      "upload_failed": "Die Datei konnte nicht gelesen werden. Bitte wähle sie erneut aus."
+    },
+    "abort": {
+      "already_configured": "Dieser Kalender ist bereits eingerichtet.",
+      "already_in_progress": "Dieser Kalender wird bereits eingerichtet.",
+      "reconfigure_successful": "Der Abfallkalender wurde aktualisiert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen",
+        "data": {
+          "scan_interval_hours": "Aktualisierung alle x Stunden",
+          "enable_calendar": "Kalender mit Abfallterminen erstellen"
+        }
+      }
+    }
+  },
+  "issues": {
+    "calendar_ending": {
+      "title": "Abfallkalender „{name}“ braucht neue Termine",
+      "fix_flow": {
+        "step": {
+          "file": {
+            "title": "Neuen Abfallkalender importieren",
+            "description": "Der letzte bekannte Abholtermin von „{name}“ ist der {last_date}.\n\nÖffne den Online-Abfallkalender deiner Stadt oder deines Entsorgers, lade die neue Kalenderdatei herunter und wähle sie hier aus. Verbleibende Termine dieses Jahres, Sensoren und Automationen bleiben erhalten.\n\nEine neue URL trägst du stattdessen über „Neu konfigurieren“ in der Integration ein.",
+            "data": {
+              "ics_file": "ICS-Datei"
+            }
+          }
+        },
+        "error": {
+          "invalid_calendar": "Das ist kein lesbarer ICS-/iCal-Kalender.",
+          "no_collections": "Der Kalender enthält keine erkannten Abfalltermine.",
+          "only_past_collections": "Der Kalender enthält nur vergangene Termine. Bitte lade die aktuelle Datei herunter.",
+          "file_too_large": "Die Datei ist größer als 1 MB.",
+          "upload_failed": "Die Datei konnte nicht gelesen werden. Bitte wähle sie erneut aus."
+        },
+        "abort": {
+          "already_configured": "Dieser Kalender ist bereits eingerichtet.",
+          "entry_not_found": "Dieser Abfallkalender wurde inzwischen entfernt."
+        }
+      }
+    }
+  }
+}

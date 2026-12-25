@@ -1,0 +1,92 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Waste Calendar",
+        "description": "How should the collection dates be added? A file is the easiest way, a URL is refreshed automatically.",
+        "menu_options": {
+          "file": "Import ICS file",
+          "url": "Use ICS/iCal URL"
+        }
+      },
+      "reconfigure": {
+        "title": "Replace waste calendar",
+        "description": "Choose the new source for the collection dates. Sensors and automations are kept.",
+        "menu_options": {
+          "file": "Import ICS file",
+          "url": "Use ICS/iCal URL"
+        }
+      },
+      "file": {
+        "title": "Import ICS file",
+        "description": "Open the online waste calendar of your city or waste company, download the calendar file and choose it here.",
+        "data": {
+          "ics_file": "ICS file",
+          "name": "Name",
+          "enable_calendar": "Create a calendar with waste collections"
+        }
+      },
+      "url": {
+        "title": "Use ICS/iCal URL",
+        "description": "Paste the calendar link copied from the online waste calendar of your city or waste company. The text content of an .ics file is accepted as well.",
+        "data": {
+          "ics_url": "ICS/iCal URL or file content",
+          "name": "Name",
+          "scan_interval_hours": "Update every x hours",
+          "enable_calendar": "Create a calendar with waste collections"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The ICS/iCal URL could not be fetched.",
+      "invalid_calendar": "This is not a readable ICS/iCal calendar.",
+      "no_collections": "The calendar contains no recognized waste collections.",
+      "only_past_collections": "The calendar only contains past collections. Please download the current file.",
+      "file_too_large": "The file is larger than 1 MB.",
+      "upload_failed": "The file could not be read. Please select it again."
+    },
+    "abort": {
+      "already_configured": "This calendar is already configured.",
+      "already_in_progress": "This calendar is already being configured.",
+      "reconfigure_successful": "The waste calendar has been updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "scan_interval_hours": "Update every x hours",
+          "enable_calendar": "Create a calendar with waste collections"
+        }
+      }
+    }
+  },
+  "issues": {
+    "calendar_ending": {
+      "title": "Waste calendar “{name}” needs new dates",
+      "fix_flow": {
+        "step": {
+          "file": {
+            "title": "Import new waste calendar",
+            "description": "The last known collection of “{name}” is on {last_date}.\n\nOpen the online waste calendar of your city or waste company, download the new calendar file and choose it here. Remaining dates of this year, sensors and automations are kept.\n\nTo enter a new URL instead, use “Reconfigure” in the integration.",
+            "data": {
+              "ics_file": "ICS file"
+            }
+          }
+        },
+        "error": {
+          "invalid_calendar": "This is not a readable ICS/iCal calendar.",
+          "no_collections": "The calendar contains no recognized waste collections.",
+          "only_past_collections": "The calendar only contains past collections. Please download the current file.",
+          "file_too_large": "The file is larger than 1 MB.",
+          "upload_failed": "The file could not be read. Please select it again."
+        },
+        "abort": {
+          "already_configured": "This calendar is already configured.",
+          "entry_not_found": "This waste calendar has been removed."
+        }
+      }
+    }
+  }
+}

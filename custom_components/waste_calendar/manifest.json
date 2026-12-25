@@ -1,0 +1,12 @@
+{
+  "domain": "waste_calendar",
+  "name": "Waste Calendar",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["file_upload"],
+  "documentation": "https://github.com/Cyberhunter88/waste-calendar",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Cyberhunter88/waste-calendar/issues",
+  "requirements": ["python-dateutil>=2.8.2"],
+  "version": "0.3.0"
+}

@@ -1,0 +1,43 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Home Assistant ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: '2024.6'
+            python: '3.12'
+            packages: 'pytest-homeassistant-custom-component==0.13.132 josepy<2'
+          - name: aktuell
+            python: '3.14'
+            packages: 'pytest-homeassistant-custom-component'
+            newest: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install test dependencies
+        env:
+          PACKAGES: ${{ matrix.packages }}
+        run: |
+          read -ra packages <<< "$PACKAGES"
+          python -m pip install "${packages[@]}"
+      - name: Run all tests
+        run: python -m pytest -q
+      # The test plugin lags behind Home Assistant, so check the newest release separately.
+      - name: Run parser and import tests with the newest Home Assistant
+        if: matrix.newest
+        run: |
+          python -m venv "$RUNNER_TEMP/newest"
+          "$RUNNER_TEMP/newest/bin/python" -m pip install pytest homeassistant python-dateutil
+          "$RUNNER_TEMP/newest/bin/python" -m pytest -q
